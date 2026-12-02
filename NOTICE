@@ -1,0 +1,15 @@
+Literature-Supp-Rescue
+Copyright (c) 2026 cHEn525s
+
+This product includes software derived from:
+- Journal Supplementary Data Downloader (https://github.com/ZRyanX/journal-supp-downloader)
+  Upstream commit: 2e6a907
+  Licensed under the Apache License, Version 2.0 (see vendor/jsd/LICENSE).
+  Core modules vendored under vendor/jsd/:
+    supp_finder.py, repository_resolver.py, oa_resolver.py,
+    discovery_state.py, playwright_utils.py.
+
+This product interoperates with (without bundling):
+- scansci-pdf (https://github.com/Rimagination/scansci-pdf)
+- Literature-Rescue (https://github.com/cHEn525s/Literature-Rescue)
+- Literature-Screen (https://github.com/cHEn525s/Literature-Screen)

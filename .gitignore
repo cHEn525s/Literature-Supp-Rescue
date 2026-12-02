@@ -1,0 +1,23 @@
+# Local runtime work & deliverables
+_work/
+_state/
+_staging/
+journal_downloads/
+deliver_*/
+
+# Private school presets, credentials & cookies (ZERO privacy leak)
+*.local.json
+.env
+.env.*
+*cookies*.json
+cookies.txt
+secrets.json
+
+# Python / tests / editors
+__pycache__/
+*.py[cod]
+*.bak*
+.pytest_cache/
+.venv/
+.DS_Store
+Thumbs.db

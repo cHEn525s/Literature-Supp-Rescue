@@ -1,0 +1,21 @@
+{
+  "name": "literature-supp-rescue",
+  "displayName": "Literature-Supp-Rescue",
+  "description": "Batch clinical/oncology supplementary material & protocol rescue kit: read-only LS triage, dual-state PMC/Elsevier/oncology publisher acquisition, ego-browser synergy, and frozen handoff-v1 offline delivery.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "cHEn525s",
+    "url": "https://github.com/cHEn525s"
+  },
+  "homepage": "https://github.com/cHEn525s/Literature-Supp-Rescue",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cHEn525s/Literature-Supp-Rescue"
+  },
+  "suggestedPrompts": [
+    "对 LS 项目运行 Stage 0 只读分诊，统计正文附件线索与分桶队列",
+    "在代理态运行 Stage A 抓取 PMC 与开放出版商补充材料并生成 Stage B 交接单",
+    "将已抓取的补充材料与证据打包为 handoff-v1 标准交接目录并离线校验"
+  ]
+}
