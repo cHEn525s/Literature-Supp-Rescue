@@ -4,6 +4,10 @@
 
 ## 一、核心流程（`A1–A3 / B1–B3` · 双态一次切网 · 已弃用 WebVPN）
 
+![Literature-Supp-Rescue v1.0.0 工作流与操作模式](assets/fig_lsr_v1.0_workflow.png)
+
+> 矢量原图：[assets/fig_lsr_v1.0_workflow.svg](assets/fig_lsr_v1.0_workflow.svg)
+
 ```text
 [输入] .bib / .xlsx / .csv / .tsv（+ 可选 --pdf-dir 正文 PDF，原目录只读）
   ▼  代理态（开代理、关校园 VPN）

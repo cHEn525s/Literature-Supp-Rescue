@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="742" viewBox="0 0 1400 742">
+<defs>
+<marker id="m-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0.5 0.8 L 9.2 4 L 0.5 7.2 L 2.2 4 Z" fill="#334155"/></marker>
+<marker id="m-blue" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0.5 0.8 L 9.2 4 L 0.5 7.2 L 2.2 4 Z" fill="#235784"/></marker>
+<marker id="m-teal" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0.5 0.8 L 9.2 4 L 0.5 7.2 L 2.2 4 Z" fill="#0E6668"/></marker>
+<marker id="m-plum" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0.5 0.8 L 9.2 4 L 0.5 7.2 L 2.2 4 Z" fill="#644482"/></marker>
+<marker id="m-green" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0.5 0.8 L 9.2 4 L 0.5 7.2 L 2.2 4 Z" fill="#216E4E"/></marker>
+<marker id="m-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0.5 0.8 L 9.2 4 L 0.5 7.2 L 2.2 4 Z" fill="#64748B"/></marker>
+<marker id="m-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 0.5 0.8 L 9.2 4 L 0.5 7.2 L 2.2 4 Z" fill="#B03A2E"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="742" fill="#FFFFFF"/>
+<text x="34.0" y="41.0" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#18212F" text-anchor="start">b</text>
+<text x="58.0" y="36.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="16.2" font-weight="700" fill="#18212F" text-anchor="start">Literature-Supp-Rescue（v1.0.0）：补充材料与研究方案批量获取工作流与操作模式</text>
+<text x="58.0" y="54.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="10.2" font-weight="400" fill="#475569" text-anchor="start">独立通用输入/输出（已脱离 LS） ·  Stage 0 四档存在性预判  ·  与 LR 对齐 A1–A3 / B1–B3 分桶  ·  双态一次切网</text>
+<text x="1318.5" y="53.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">四等式通过</text>
+<rect x="1302.5" y="45.2" width="11.5" height="9.5" rx="2" fill="#EFF7F3" stroke="#216E4E" stroke-width="1.0"/>
+<text x="1216.3" y="53.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">预判跳过 / 残余</text>
+<rect x="1200.3" y="45.2" width="11.5" height="9.5" rx="2" fill="#F6F7F9" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="3,2"/>
+<text x="1149.3" y="53.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">人机协同</text>
+<rect x="1133.3" y="45.2" width="11.5" height="9.5" rx="2" fill="#F6F2FA" stroke="#644482" stroke-width="1.0"/>
+<text x="1063.3" y="53.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">机构直连批跑</text>
+<rect x="1047.3" y="45.2" width="11.5" height="9.5" rx="2" fill="#EFF7F7" stroke="#0E6668" stroke-width="1.0"/>
+<text x="986.8" y="53.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">公开源批跑</text>
+<rect x="970.8" y="45.2" width="11.5" height="9.5" rx="2" fill="#F2F6FA" stroke="#235784" stroke-width="1.0"/>
+<line x1="34.0" y1="65.0" x2="1366.0" y2="65.0" stroke="#18212F" stroke-width="1.5"/>
+<rect x="34.0" y="78.0" width="550.0" height="24.0" rx="3" fill="#F2F6FA" stroke="#B8CEE0" stroke-width="0.9"/>
+<text x="46.0" y="93.8" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.8" font-weight="700" fill="#235784" text-anchor="start">代理态  ·  开代理，关校园 VPN</text>
+<text x="572.0" y="93.8" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="end">推荐端：AGY / Codex / DSH</text>
+<rect x="646.0" y="78.0" width="384.0" height="24.0" rx="3" fill="#EFF7F7" stroke="#AED4D5" stroke-width="0.9"/>
+<text x="658.0" y="93.8" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.8" font-weight="700" fill="#0E6668" text-anchor="start">校园网态  ·  已弃用 WebVPN，无硬性篇数上限</text>
+<text x="1018.0" y="93.8" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="end">DSH / 无 TUN Codex</text>
+<rect x="1052.0" y="78.0" width="314.0" height="24.0" rx="3" fill="#EFF7F3" stroke="#B2D7C6" stroke-width="0.9"/>
+<text x="1064.0" y="93.8" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.8" font-weight="700" fill="#216E4E" text-anchor="start">纯本地离线  ·  原目录零修改</text>
+<text x="1354.0" y="93.8" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="end">任意 Agent</text>
+<rect x="34.0" y="110.0" width="270.0" height="434.0" rx="5" fill="#FAFBFD" stroke="#B8CEE0" stroke-width="0.95"/>
+<rect x="326.0" y="110.0" width="258.0" height="434.0" rx="5" fill="#FAFBFD" stroke="#B8CEE0" stroke-width="0.95"/>
+<rect x="646.0" y="110.0" width="384.0" height="434.0" rx="5" fill="#F9FCFC" stroke="#AED4D5" stroke-width="0.95"/>
+<rect x="1052.0" y="110.0" width="314.0" height="434.0" rx="5" fill="#F9FCFA" stroke="#B2D7C6" stroke-width="0.95"/>
+<line x1="615.0" y1="78.0" x2="615.0" y2="556.0" stroke="#B03A2E" stroke-width="1.35" stroke-dasharray="4,3"/>
+<rect x="591.0" y="276.0" width="48.0" height="48.0" rx="5" fill="#FDF3F2" stroke="#B03A2E" stroke-width="0.9"/>
+<text x="615.0" y="303.3" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.3" font-weight="700" fill="#FFFFFF" text-anchor="middle"></text>
+<text x="615.0" y="296.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="700" fill="#B03A2E" text-anchor="middle">切网 ×1</text>
+<text x="615.0" y="311.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.0" font-weight="400" fill="#B03A2E" text-anchor="middle">仅此一次</text>
+<line x1="34.0" y1="709.0" x2="1366.0" y2="709.0" stroke="#D5DCE4" stroke-width="0.9"/>
+<text x="34.0" y="725.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.0" font-weight="400" fill="#64748B" text-anchor="start">注：Protocol/SAP 与 Supplementary Appendix 全量抓回，剔除正文 PDF（SHA-256）、COI 声明、Visual Abstract 与 .xml 壳；无正文 PDF 且无 PMC XML 时，严禁仅凭非 PMC epmc.hasSuppl=N 判 UNLIKELY。</text>
+<text x="1366.0" y="725.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.6" font-weight="400" fill="#64748B" text-anchor="end">单真源部署：三端共享本地仓库</text>
+<text x="48.0" y="132.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.0" font-weight="700" fill="#235784" text-anchor="start">Stage 0 · 只读分诊与预判</text>
+<text x="48.0" y="146.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.5" font-weight="400" fill="#64748B" text-anchor="start">supp-triage · supp_triage.py · 零下载</text>
+<rect x="48.0" y="158.0" width="242.0" height="60.0" rx="4" fill="#F6F7F9" stroke="#CBD4DF" stroke-width="1.05"/>
+<path d="M 52.0 158.0 H 52.0 V 218.0 H 52.0 Q 48.0 218.0 48.0 214.0 V 162.0 Q 48.0 158.0 52.0 158.0 Z" fill="#4B5565"/>
+<text x="62.0" y="178.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.3" font-weight="700" fill="#4B5565" text-anchor="start">通用只读输入源（input_reader.py）</text>
+<text x="62.0" y="195.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">.bib / .xlsx / .csv / .tsv（多文件/目录）</text>
+<text x="62.0" y="210.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#235784" text-anchor="start">可选 --pdf-dir（可直连 LR 正文 PDF/）</text>
+<line x1="169.0" y1="218.0" x2="169.0" y2="234.0" stroke="#235784" stroke-width="1.25" marker-end="url(#m-blue)"/>
+<rect x="48.0" y="234.0" width="242.0" height="56.0" rx="4" fill="#FFFFFF" stroke="#B8CEE0" stroke-width="1.05"/>
+<path d="M 52.0 234.0 H 52.0 V 290.0 H 52.0 Q 48.0 290.0 48.0 286.0 V 238.0 Q 48.0 234.0 52.0 234.0 Z" fill="#235784"/>
+<text x="62.0" y="254.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.3" font-weight="700" fill="#18212F" text-anchor="start">1. 去重与防误跳解析</text>
+<text x="62.0" y="271.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">动态表头 · 区分 LR 正文表与附件历史表</text>
+<text x="62.0" y="286.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">主键统一 uid · 重复 DOI 走 canonical_uid</text>
+<line x1="169.0" y1="290.0" x2="169.0" y2="306.0" stroke="#235784" stroke-width="1.25" marker-end="url(#m-blue)"/>
+<rect x="48.0" y="306.0" width="242.0" height="92.0" rx="4" fill="#FFFFFF" stroke="#B8CEE0" stroke-width="1.05"/>
+<path d="M 52.0 306.0 H 52.0 V 398.0 H 52.0 Q 48.0 398.0 48.0 394.0 V 310.0 Q 48.0 306.0 52.0 306.0 Z" fill="#235784"/>
+<text x="62.0" y="326.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.3" font-weight="700" fill="#18212F" text-anchor="start">2. 四项轻量存在性预判信号</text>
+<text x="62.0" y="343.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">① 正文 PDF 线索与外链（body-clue-v2）</text>
+<text x="62.0" y="358.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">② NCBI idconv / EPMC + EFetch XML 回退</text>
+<text x="62.0" y="373.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">③ 文献类型初筛（筛社论/勘误/摘要）</text>
+<text x="62.0" y="388.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">④ 三级题名补 DOI + Crossref relation</text>
+<line x1="169.0" y1="398.0" x2="169.0" y2="414.0" stroke="#235784" stroke-width="1.25" marker-end="url(#m-blue)"/>
+<rect x="48.0" y="414.0" width="242.0" height="116.0" rx="4" fill="#FFFFFF" stroke="#B8CEE0" stroke-width="1.05"/>
+<text x="59.0" y="432.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.8" font-weight="700" fill="#18212F" text-anchor="start">3. 四档预判矩阵（supp_likelihood）</text>
+<rect x="58.0" y="441.0" width="107.0" height="36.0" rx="3" fill="#F2F6FA" stroke="#235784" stroke-width="0.9"/>
+<text x="111.5" y="455.5" font-family="Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#235784" text-anchor="middle">CONFIRMED</text>
+<text x="111.5" y="469.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.7" font-weight="400" fill="#475569" text-anchor="middle">XML / 外链命中 · 抓</text>
+<rect x="173.0" y="441.0" width="107.0" height="36.0" rx="3" fill="#F2F6FA" stroke="#235784" stroke-width="0.9"/>
+<text x="226.5" y="455.5" font-family="Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#235784" text-anchor="middle">LIKELY</text>
+<text x="226.5" y="469.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.7" font-weight="400" fill="#475569" text-anchor="middle">正文 / XML 线索 · 抓</text>
+<rect x="58.0" y="483.0" width="107.0" height="36.0" rx="3" fill="#FEF9EC" stroke="#9A6700" stroke-width="0.9"/>
+<text x="111.5" y="497.5" font-family="Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#9A6700" text-anchor="middle">UNKNOWN</text>
+<text x="111.5" y="511.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.7" font-weight="400" fill="#475569" text-anchor="middle">无线索 / 付费文 · 默认抓</text>
+<rect x="173.0" y="483.0" width="107.0" height="36.0" rx="3" fill="#F6F7F9" stroke="#64748B" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="226.5" y="497.5" font-family="Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#64748B" text-anchor="middle">UNLIKELY</text>
+<text x="226.5" y="511.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.7" font-weight="400" fill="#475569" text-anchor="middle">0 命中/非研究 · 跳过</text>
+<line x1="304.0" y1="300.0" x2="326.0" y2="300.0" stroke="#235784" stroke-width="1.5" marker-end="url(#m-blue)"/>
+<text x="340.0" y="132.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.0" font-weight="700" fill="#235784" text-anchor="start">Stage A · 开放源批跑</text>
+<text x="340.0" y="146.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.6" font-weight="400" fill="#64748B" text-anchor="start">supp_stage_a.py · 不切网</text>
+<rect x="340.0" y="158.0" width="230.0" height="22.0" rx="3" fill="#FEF9EC" stroke="#E5CE90" stroke-width="0.9"/>
+<text x="455.0" y="171.8" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.9" font-weight="700" fill="#9A6700" text-anchor="middle">默认 --triage-filter default（跳过 UNLIKELY）</text>
+<rect x="340.0" y="192.0" width="230.0" height="86.0" rx="4" fill="#FFFFFF" stroke="#B8CEE0" stroke-width="1.05"/>
+<path d="M 344.0 192.0 H 344.0 V 278.0 H 344.0 Q 340.0 278.0 340.0 274.0 V 196.0 Q 340.0 192.0 344.0 192.0 Z" fill="#235784"/>
+<rect x="354.0" y="199.5" width="28.0" height="17.0" rx="3" fill="#235784" stroke="none" stroke-width="0"/>
+<text x="368.0" y="211.2" font-family="Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">A1</text>
+<text x="389.0" y="212.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.4" font-weight="700" fill="#18212F" text-anchor="start">PMC / EPMC / S3 云桶</text>
+<text x="354.0" y="229.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">优先 Europe PMC 补充材料接口</text>
+<text x="354.0" y="244.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">超时熔断回落 NCBI EFetch XML</text>
+<text x="354.0" y="259.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">直取 AWS S3 pmc-oa-opendata</text>
+<line x1="455.0" y1="278.0" x2="455.0" y2="298.0" stroke="#235784" stroke-width="1.25" marker-end="url(#m-blue)"/>
+<text x="463.0" y="291.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.0" font-weight="400" fill="#64748B" text-anchor="start">开放社或有外链</text>
+<rect x="340.0" y="298.0" width="230.0" height="86.0" rx="4" fill="#FFFFFF" stroke="#B8CEE0" stroke-width="1.05"/>
+<path d="M 344.0 298.0 H 344.0 V 384.0 H 344.0 Q 340.0 384.0 340.0 380.0 V 302.0 Q 340.0 298.0 344.0 298.0 Z" fill="#235784"/>
+<rect x="354.0" y="305.5" width="28.0" height="17.0" rx="3" fill="#235784" stroke="none" stroke-width="0"/>
+<text x="368.0" y="317.2" font-family="Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">A2</text>
+<text x="389.0" y="318.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.4" font-weight="700" fill="#18212F" text-anchor="start">开放出版商与仓储外链</text>
+<text x="354.0" y="335.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Springer / Nature / BMC / MDPI 等</text>
+<text x="354.0" y="350.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Figshare / Zenodo / Dryad / OSF</text>
+<text x="354.0" y="365.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#64748B" text-anchor="start">合并读取 Crossref relation_urls</text>
+<rect x="340.0" y="404.0" width="230.0" height="56.0" rx="4" fill="#F6F7F9" stroke="#94A3B8" stroke-width="1.05" stroke-dasharray="4,2.5"/>
+<rect x="354.0" y="411.5" width="28.0" height="17.0" rx="3" fill="#94A3B8" stroke="none" stroke-width="0"/>
+<text x="368.0" y="423.2" font-family="Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">A3</text>
+<text x="389.0" y="424.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.4" font-weight="700" fill="#18212F" text-anchor="start">无 DOI / 无链接残余</text>
+<text x="354.0" y="441.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#64748B" text-anchor="start">标记 terminal: manual_no_doi</text>
+<rect x="340.0" y="478.0" width="230.0" height="50.0" rx="4" fill="#F2F6FA" stroke="#B8CEE0" stroke-width="0.9"/>
+<text x="351.0" y="495.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="700" fill="#235784" text-anchor="start">单向失败路由</text>
+<text x="351.0" y="510.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.3" font-weight="400" fill="#475569" text-anchor="start">A1 失败 → A2 / B1 / B2</text>
+<text x="351.0" y="522.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.3" font-weight="400" fill="#475569" text-anchor="start">A2 遇 CF → B3；付费墙/失败 → B2</text>
+<line x1="584.0" y1="300.0" x2="591.0" y2="300.0" stroke="#B03A2E" stroke-width="1.4"/>
+<line x1="639.0" y1="300.0" x2="646.0" y2="300.0" stroke="#B03A2E" stroke-width="1.4"/>
+<polygon points="646,300 640.5,296.8 640.5,303.2" fill="#B03A2E"/>
+<text x="660.0" y="132.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.0" font-weight="700" fill="#0E6668" text-anchor="start">Stage B · 机构附件收割</text>
+<text x="660.0" y="146.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.5" font-weight="400" fill="#64748B" text-anchor="start">① 真·校园内网（不开 VPN）  ｜  ② 校外 / 宿舍 EasyConnect</text>
+<rect x="660.0" y="158.0" width="356.0" height="48.0" rx="4" fill="#EFF7F7" stroke="#AED4D5" stroke-width="1.05"/>
+<path d="M 664.0 158.0 H 664.0 V 206.0 H 664.0 Q 660.0 206.0 660.0 202.0 V 162.0 Q 660.0 158.0 664.0 158.0 Z" fill="#0E6668"/>
+<text x="674.0" y="178.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.3" font-weight="700" fill="#0E6668" text-anchor="start">复用 LR probe_network.py 前置验权</text>
+<text x="674.0" y="195.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">区分 FULL_CAMPUS 与分流态（--mode campus | cdn_only）</text>
+<line x1="819.0" y1="206.0" x2="819.0" y2="224.0" stroke="#0E6668" stroke-width="1.25" marker-end="url(#m-teal)"/>
+<rect x="660.0" y="224.0" width="318.0" height="95.0" rx="4" fill="#FFFFFF" stroke="#AED4D5" stroke-width="1.05"/>
+<path d="M 664.0 224.0 H 664.0 V 319.0 H 664.0 Q 660.0 319.0 660.0 315.0 V 228.0 Q 660.0 224.0 664.0 224.0 Z" fill="#0E6668"/>
+<rect x="674.0" y="231.5" width="28.0" height="17.0" rx="3" fill="#0E6668" stroke="none" stroke-width="0"/>
+<text x="688.0" y="243.2" font-family="Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">B1</text>
+<text x="709.0" y="244.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.4" font-weight="700" fill="#18212F" text-anchor="start">Elsevier API + 内置 CDN</text>
+<text x="674.0" y="261.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">第一跳：API 串行 4–8 s · 30 篇休 150 s</text>
+<text x="674.0" y="276.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">前 3 篇硬失败熔断（熔断时不提前路由）</text>
+<text x="674.0" y="291.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#0E6668" text-anchor="start">第二跳：失败自动探 ars.els-cdn.com（0.8 s）</text>
+<text x="674.0" y="306.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#64748B" text-anchor="start">CDN 404 记 unknown · 仍未命中 → B3</text>
+<line x1="819.0" y1="319.0" x2="819.0" y2="340.0" stroke="#0E6668" stroke-width="1.25" marker-end="url(#m-teal)"/>
+<rect x="660.0" y="340.0" width="318.0" height="86.0" rx="4" fill="#FFFFFF" stroke="#AED4D5" stroke-width="1.05"/>
+<path d="M 664.0 340.0 H 664.0 V 426.0 H 664.0 Q 660.0 426.0 660.0 422.0 V 344.0 Q 660.0 340.0 664.0 340.0 Z" fill="#0E6668"/>
+<rect x="674.0" y="347.5" width="28.0" height="17.0" rx="3" fill="#0E6668" stroke="none" stroke-width="0"/>
+<text x="688.0" y="359.2" font-family="Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">B2</text>
+<text x="709.0" y="360.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.4" font-weight="700" fill="#18212F" text-anchor="start">校园 / EasyConnect 多社轮转</text>
+<text x="674.0" y="377.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">ASCO / NEJM / JAMA / LWW / OUP / AACR / Wiley</text>
+<text x="674.0" y="392.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">8–16 s · 同社冷却 ≥35 s · 每 20 篇休 240 s</text>
+<text x="674.0" y="407.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#B03A2E" text-anchor="start">2 篇 CF / 未识别止损；仅明示无附件才判终态</text>
+<line x1="819.0" y1="426.0" x2="819.0" y2="446.0" stroke="#644482" stroke-width="1.25" marker-end="url(#m-plum)"/>
+<text x="827.0" y="439.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.0" font-weight="400" fill="#64748B" text-anchor="start">CF / 未识别 / 付费墙</text>
+<rect x="660.0" y="446.0" width="356.0" height="86.0" rx="4" fill="#F6F2FA" stroke="#CEBEDD" stroke-width="1.05"/>
+<path d="M 664.0 446.0 H 664.0 V 532.0 H 664.0 Q 660.0 532.0 660.0 528.0 V 450.0 Q 660.0 446.0 664.0 446.0 Z" fill="#644482"/>
+<rect x="674.0" y="453.5" width="28.0" height="17.0" rx="3" fill="#644482" stroke="none" stroke-width="0"/>
+<text x="688.0" y="465.2" font-family="Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">B3</text>
+<text x="709.0" y="466.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.4" font-weight="700" fill="#18212F" text-anchor="start">ego-browser 人机协同（含 CARSI）</text>
+<text x="674.0" y="483.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">导出 ego_packet（queue.json + EGO_SUPP_BRIEF.md）</text>
+<text x="674.0" y="498.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">按出版商 10–22 s · 每 18 篇休 180 s · 人工过验证</text>
+<text x="674.0" y="513.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#644482" text-anchor="start">downloads/&lt;uid&gt;/ 落盘 → --ingest-ego 验真回流</text>
+<path d="M 978 271 H 1007 V 446" fill="none" stroke="#B03A2E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,2.5" marker-end="url(#m-terra)"/>
+<rect x="985.0" y="336.0" width="40.0" height="62.0" rx="4" fill="#F9FCFC" stroke="none" stroke-width="1.0"/>
+<text x="1005.0" y="353.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.6" font-weight="700" fill="#B03A2E" text-anchor="middle">分流态</text>
+<text x="1005.0" y="365.0" font-family="Consolas, 'Courier New', monospace" font-size="7.8" font-weight="700" fill="#B03A2E" text-anchor="middle">skip</text>
+<text x="1005.0" y="377.0" font-family="Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#B03A2E" text-anchor="middle">B2</text>
+<line x1="1030.0" y1="300.0" x2="1052.0" y2="300.0" stroke="#216E4E" stroke-width="1.5" marker-end="url(#m-green)"/>
+<text x="1066.0" y="132.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.0" font-weight="700" fill="#216E4E" text-anchor="start">Stage C · 离线清洗与交付</text>
+<text x="1066.0" y="146.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.6" font-weight="400" fill="#64748B" text-anchor="start">supp-deliver · supp_deliver.py</text>
+<rect x="1066.0" y="158.0" width="286.0" height="86.0" rx="4" fill="#FFFFFF" stroke="#B2D7C6" stroke-width="1.05"/>
+<path d="M 1070.0 158.0 H 1070.0 V 244.0 H 1070.0 Q 1066.0 244.0 1066.0 240.0 V 162.0 Q 1066.0 158.0 1070.0 158.0 Z" fill="#216E4E"/>
+<text x="1080.0" y="178.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.3" font-weight="700" fill="#18212F" text-anchor="start">1. 附件过滤与严格状态分层</text>
+<text x="1080.0" y="195.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">留 Protocol/SAP + Appendix；验 .zip 完整</text>
+<text x="1080.0" y="210.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">剔除正文 PDF / COI / Visual Abstract / .xml</text>
+<text x="1080.0" y="225.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#216E4E" text-anchor="start">严格区分 确认无附件 vs 预判无附件(未抓)</text>
+<line x1="1209.0" y1="244.0" x2="1209.0" y2="264.0" stroke="#216E4E" stroke-width="1.25" marker-end="url(#m-green)"/>
+<rect x="1066.0" y="264.0" width="286.0" height="152.0" rx="4" fill="#FFFFFF" stroke="#B2D7C6" stroke-width="1.05"/>
+<rect x="1066.0" y="264.0" width="4.0" height="152.0" rx="1.5" fill="#216E4E" stroke="none" stroke-width="1.0"/>
+<text x="1080.0" y="284.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="10.8" font-weight="700" fill="#18212F" text-anchor="start">2. 每组输出标准 4 件套（重复 DOI 复用）</text>
+<rect x="1080.0" y="297.0" width="23.0" height="18.0" rx="3" fill="#EFF7F3" stroke="#B2D7C6" stroke-width="0.9"/>
+<text x="1091.5" y="308.8" font-family="Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#216E4E" text-anchor="middle">01</text>
+<text x="1109.0" y="309.2" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.9" font-weight="700" fill="#18212F" text-anchor="start">补充材料/001-DOI/</text>
+<text x="1228.0" y="309.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.9" font-weight="400" fill="#475569" text-anchor="start">按篇建子目录，保留原文件名</text>
+<rect x="1080.0" y="325.0" width="23.0" height="18.0" rx="3" fill="#EFF7F3" stroke="#B2D7C6" stroke-width="0.9"/>
+<text x="1091.5" y="336.8" font-family="Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#216E4E" text-anchor="middle">02</text>
+<text x="1109.0" y="337.2" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.9" font-weight="700" fill="#18212F" text-anchor="start">补充材料下载情况.xlsx</text>
+<text x="1228.0" y="337.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.9" font-weight="400" fill="#475569" text-anchor="start">清单 + 抓取日志，增量续跑</text>
+<rect x="1080.0" y="353.0" width="23.0" height="18.0" rx="3" fill="#EFF7F3" stroke="#B2D7C6" stroke-width="0.9"/>
+<text x="1091.5" y="364.8" font-family="Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#216E4E" text-anchor="middle">03</text>
+<text x="1109.0" y="365.2" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.9" font-weight="700" fill="#18212F" text-anchor="start">剩余待抓清单</text>
+<text x="1228.0" y="365.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.9" font-weight="400" fill="#475569" text-anchor="start">无损 .bib 或同表头表文件</text>
+<rect x="1080.0" y="381.0" width="23.0" height="18.0" rx="3" fill="#EFF7F3" stroke="#B2D7C6" stroke-width="0.9"/>
+<text x="1091.5" y="392.8" font-family="Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#216E4E" text-anchor="middle">04</text>
+<text x="1109.0" y="393.2" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.9" font-weight="700" fill="#18212F" text-anchor="start">下载日志.jsonl</text>
+<text x="1228.0" y="393.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.9" font-weight="400" fill="#475569" text-anchor="start">含序号、相对路径与 SHA-256</text>
+<line x1="1209.0" y1="416.0" x2="1209.0" y2="436.0" stroke="#216E4E" stroke-width="1.25" marker-end="url(#m-green)"/>
+<rect x="1066.0" y="436.0" width="286.0" height="94.0" rx="4" fill="#EFF7F3" stroke="#216E4E" stroke-width="1.05"/>
+<path d="M 1070.0 436.0 H 1070.0 V 530.0 H 1070.0 Q 1066.0 530.0 1066.0 526.0 V 440.0 Q 1066.0 436.0 1070.0 436.0 Z" fill="#216E4E"/>
+<text x="1080.0" y="456.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.3" font-weight="700" fill="#216E4E" text-anchor="start">3. --verify-only 四等式 100% PASS</text>
+<text x="1080.0" y="473.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#18212F" text-anchor="start">① 本轮完成 + 剩余 = 活跃输入数</text>
+<text x="1080.0" y="488.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#18212F" text-anchor="start">② 实盘文件 / ZIP 完整 = Excel 附件数</text>
+<text x="1080.0" y="503.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#18212F" text-anchor="start">③ 剩余清单数 = 剩余待抓（零重叠）</text>
+<text x="1080.0" y="518.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.6" font-weight="400" fill="#18212F" text-anchor="start">④ 历史 + 本轮完成 + 剩余 = 总行数</text>
+<rect x="1134.0" y="535.0" width="220.0" height="17.0" rx="3" fill="#FFFFFF" stroke="#B2D7C6" stroke-width="0.9"/>
+<text x="1244.0" y="546.2" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="7.6" font-weight="400" fill="#216E4E" text-anchor="middle">剩余清单 / Excel 可喂回 Stage 0 增量续跑</text>
+<rect x="34.0" y="562.0" width="1332.0" height="42.0" rx="4" fill="#F6F7F9" stroke="#CBD4DF" stroke-width="1.05"/>
+<rect x="46.0" y="572.0" width="114.0" height="22.0" rx="3" fill="#4B5565" stroke="none" stroke-width="0"/>
+<text x="103.0" y="586.1" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">共享账本 _state/</text>
+<text x="172.0" y="580.0" font-family="Consolas, 'Courier New', monospace" font-size="8.6" font-weight="400" fill="#18212F" text-anchor="start">supp_master.json · supp_rescued.jsonl</text>
+<text x="172.0" y="594.0" font-family="Consolas, 'Courier New', monospace" font-size="8.6" font-weight="400" fill="#64748B" text-anchor="start">supp_attempts.jsonl · _staging/objects/</text>
+<rect x="510.0" y="571.5" width="210.0" height="23.0" rx="3" fill="#FEF9EC" stroke="#E5CE90" stroke-width="0.9"/>
+<text x="615.0" y="585.9" font-family="Consolas, 'Courier New', monospace" font-size="8.3" font-weight="700" fill="#9A6700" text-anchor="middle">HANDOFF_SUPP_TO_STAGE_B.md</text>
+<rect x="936.0" y="571.5" width="210.0" height="23.0" rx="3" fill="#FEF9EC" stroke="#E5CE90" stroke-width="0.9"/>
+<text x="1041.0" y="585.9" font-family="Consolas, 'Courier New', monospace" font-size="8.3" font-weight="700" fill="#9A6700" text-anchor="middle">HANDOFF_SUPP_TO_STAGE_C.md</text>
+<text x="1354.0" y="586.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="8.8" font-weight="700" fill="#4B5565" text-anchor="end">跨端接力 · 断点续跑 · 原目录只读</text>
+<line x1="169.0" y1="544.0" x2="169.0" y2="562.0" stroke="#64748B" stroke-width="1.05" stroke-dasharray="3,2.5" marker-start="url(#m-slate)" marker-end="url(#m-slate)"/>
+<line x1="455.0" y1="544.0" x2="455.0" y2="562.0" stroke="#64748B" stroke-width="1.05" stroke-dasharray="3,2.5" marker-start="url(#m-slate)" marker-end="url(#m-slate)"/>
+<line x1="838.0" y1="544.0" x2="838.0" y2="562.0" stroke="#64748B" stroke-width="1.05" stroke-dasharray="3,2.5" marker-start="url(#m-slate)" marker-end="url(#m-slate)"/>
+<line x1="1098.0" y1="562.0" x2="1098.0" y2="544.0" stroke="#216E4E" stroke-width="1.1" stroke-dasharray="3,2.5" marker-end="url(#m-green)"/>
+<rect x="34.0" y="618.0" width="426.0" height="76.0" rx="4" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.0"/>
+<rect x="34.0" y="618.0" width="426.0" height="3.2" rx="1.5" fill="#235784" stroke="none" stroke-width="1.0"/>
+<text x="47.0" y="639.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="10.3" font-weight="700" fill="#235784" text-anchor="start">操作模式 1 · 指挥官层（AI Agent）</text>
+<text x="47.0" y="658.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">AGY / Codex / DSH 读取技能指令，按阶段调用整桶脚本；</text>
+<text x="47.0" y="675.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">仅回传约 20 行统计摘要，禁止 ≥20 篇逐篇循环调用 MCP。</text>
+<rect x="484.0" y="618.0" width="432.0" height="76.0" rx="4" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.0"/>
+<rect x="484.0" y="618.0" width="432.0" height="3.2" rx="1.5" fill="#0E6668" stroke="none" stroke-width="1.0"/>
+<text x="497.0" y="639.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="10.3" font-weight="700" fill="#0E6668" text-anchor="start">操作模式 2 · 执行层（Python 批跑引擎）</text>
+<text x="497.0" y="658.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">复用共享虚拟环境 .scansci-pdf/venv 与私有预设；</text>
+<text x="497.0" y="675.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">逐条日志静默落盘 JSONL，以轮转、冷却与小憩替代硬配额。</text>
+<rect x="940.0" y="618.0" width="426.0" height="76.0" rx="4" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.0"/>
+<rect x="940.0" y="618.0" width="426.0" height="3.2" rx="1.5" fill="#644482" stroke="none" stroke-width="1.0"/>
+<text x="953.0" y="639.0" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="10.3" font-weight="700" fill="#644482" text-anchor="start">操作模式 3 · 协同层（人工 + ego-browser）</text>
+<text x="953.0" y="658.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">针对强反爬肿瘤/顶刊（ASCO/JAMA/NEJM 等）与 CARSI；</text>
+<text x="953.0" y="675.5" font-family="Arial, 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">导出 ego_packet 人工过验证，--ingest-ego 脱敏验真回流。</text>
+</svg>
