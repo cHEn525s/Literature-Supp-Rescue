@@ -15,7 +15,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PKG_NAME = "literature-supp-rescue"
 SKILLS = ("supp-triage", "supp-execute", "supp-deliver")
-REQUIRED_PKGS = ("requests", "bs4", "lxml", "pymupdf", "urllib3", "scansci_pdf")
+REQUIRED_PKGS = ("requests", "bs4", "lxml", "pymupdf", "openpyxl", "urllib3", "scansci_pdf")
 
 
 def discover_python() -> dict[str, Any]:
@@ -95,24 +95,73 @@ def install_skills_dir(dst_root: Path, note: str) -> list[str]:
     return out
 
 
+def install_dsh_bundle(profile_dir: Path) -> str:
+    pkg_path = profile_dir / "package.json"
+    pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
+    bundles = pkg.setdefault("dsh", {}).setdefault("profile", {}).setdefault("bundles", [])
+    deps = pkg.setdefault("dependencies", {})
+    pnpm_cjs = Path.home() / ".dsh" / "dsh-runtimes" / "dsh-primary-runtime" / "dependencies" / "pnpm" / "bin" / "pnpm.cjs"
+    link_spec = "link:" + str(REPO_ROOT).replace("\\", "/")
+    nm_dst = profile_dir / "node_modules" / PKG_NAME
+    if deps.get(PKG_NAME) != link_spec or not nm_dst.exists():
+        bak = profile_dir / f"package.json.before-{PKG_NAME}.bak"
+        if not bak.exists():
+            shutil.copy2(pkg_path, bak)
+        linked_via_pnpm = False
+        if pnpm_cjs.is_file():
+            r = subprocess.run(
+                ["node", str(pnpm_cjs), "--dir", str(profile_dir), "add", link_spec, "--offline"],
+                capture_output=True, text=True,
+            )
+            linked_via_pnpm = (r.returncode == 0)
+        if not linked_via_pnpm:
+            nm_dst.parent.mkdir(parents=True, exist_ok=True)
+            if nm_dst.is_symlink() or nm_dst.exists():
+                nm_dst.unlink() if nm_dst.is_symlink() else shutil.rmtree(nm_dst)
+            if os.name == "nt":
+                subprocess.run(["cmd", "/c", "mklink", "/J", str(nm_dst), str(REPO_ROOT)], check=True, capture_output=True)
+            else:
+                os.symlink(str(REPO_ROOT), str(nm_dst))
+            deps[PKG_NAME] = link_spec
+            pkg_path.write_text(json.dumps(pkg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
+        bundles = pkg.setdefault("dsh", {}).setdefault("profile", {}).setdefault("bundles", [])
+    if PKG_NAME not in bundles:
+        bundles.append(PKG_NAME)
+        pkg_path.write_text(json.dumps(pkg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return "linked_and_registered (restart DSH to take effect)"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Check environment and install Literature-Supp-Rescue plugin/skills.")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--install", action="store_true")
-    ap.add_argument("--agents", default="agy", choices=("agy", "codex", "claude", "auto"))
+    ap.add_argument("--agents", default="auto", help="auto or comma-separated subset of agy,codex,claude,dsh")
     args = ap.parse_args()
     py = discover_python()
     home = Path.home()
-    report: dict[str, Any] = {"repo": str(REPO_ROOT), "python": py, "installed": {}}
+    dsh_profile = home / ".dsh" / "profiles" / "desktop"
+    detected: dict[str, str] = {}
+    if (home / ".gemini" / "config").is_dir():
+        detected["agy"] = str(home / ".gemini" / "config" / "plugins" / PKG_NAME)
+    if (home / ".codex").is_dir():
+        detected["codex"] = str(home / ".codex" / "skills")
+    if (home / ".claude").is_dir():
+        detected["claude"] = str(home / ".claude" / "skills")
+    if (dsh_profile / "package.json").is_file():
+        detected["dsh"] = str(dsh_profile)
+    report: dict[str, Any] = {"repo": str(REPO_ROOT), "python": py, "detected_agents": detected, "installed": {}}
     if args.install:
         note = _runtime_note(py["exe"])
-        targets = ["agy", "codex", "claude"] if args.agents == "auto" else [args.agents]
-        if "agy" in targets and (home / ".gemini" / "config").is_dir():
-            report["installed"]["agy"] = install_agy_plugin(home / ".gemini" / "config" / "plugins" / PKG_NAME, note)
-        if "codex" in targets and (home / ".codex").is_dir():
-            report["installed"]["codex"] = install_skills_dir(home / ".codex" / "skills", note)
-        if "claude" in targets and (home / ".claude").is_dir():
-            report["installed"]["claude"] = install_skills_dir(home / ".claude" / "skills", note)
+        targets = list(detected.keys()) if args.agents == "auto" else [x.strip().lower() for x in args.agents.split(",") if x.strip()]
+        if "agy" in targets and "agy" in detected:
+            report["installed"]["agy"] = install_agy_plugin(Path(detected["agy"]), note)
+        if "codex" in targets and "codex" in detected:
+            report["installed"]["codex"] = install_skills_dir(Path(detected["codex"]), note)
+        if "claude" in targets and "claude" in detected:
+            report["installed"]["claude"] = install_skills_dir(Path(detected["claude"]), note)
+        if "dsh" in targets and "dsh" in detected:
+            report["installed"]["dsh"] = install_dsh_bundle(Path(detected["dsh"]))
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

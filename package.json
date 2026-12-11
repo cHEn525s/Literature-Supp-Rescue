@@ -1,0 +1,49 @@
+{
+  "name": "literature-supp-rescue",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness (DSH) native plugin bundle for Literature-Supp-Rescue: registers standalone supplementary material & protocol triage, dual-state batch execution, and 4-deliverable reconciliation skills.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "cHEn525s",
+    "url": "https://github.com/cHEn525s"
+  },
+  "homepage": "https://github.com/cHEn525s/Literature-Supp-Rescue",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cHEn525s/Literature-Supp-Rescue.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "academic-papers",
+    "supplementary-material",
+    "protocol",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "plugin.json",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "skills/**",
+    "scripts/**",
+    "vendor/**"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

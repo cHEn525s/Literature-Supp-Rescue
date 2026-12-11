@@ -144,7 +144,7 @@ def fetch_open_publisher(
     files: list[dict[str, Any]] = []
 
     # 1. Try explicit external repository URLs extracted from body PDF first
-    body_urls = entry.get("body_urls") or []
+    body_urls = list(dict.fromkeys([*(entry.get("body_urls") or []), *(entry.get("relation_urls") or [])]))
     if body_urls:
         seed = [Candidate(url=u, filename=Path(u.split("?", 1)[0]).name or "repo_file",
                           link_text=u, section="body_url", match_rule="body_url") for u in body_urls]

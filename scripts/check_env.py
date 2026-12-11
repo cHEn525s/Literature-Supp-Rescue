@@ -14,6 +14,7 @@ CORE_PKGS = {
     "bs4": "beautifulsoup4",
     "lxml": "lxml",
     "pymupdf": "pymupdf",
+    "openpyxl": "openpyxl",
     "urllib3": "urllib3",
     "scansci_pdf": "scansci-pdf",
 }

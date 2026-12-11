@@ -1,74 +1,121 @@
-"""Global supplement state ledger, publisher interleaving, and DAG bucket router."""
+"""Global supplement state ledger, likelihood classifier, interleaving, and DAG router (A1-A3 / B1-B3)."""
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 from supp_common import OPEN_SUPP_PUBLISHERS, read_json, read_jsonl, utc_now, write_json
 
+VALID_BUCKETS = frozenset({"A1", "A2", "A3", "B1", "B2", "B3"})
+VALID_FILTERS = ("default", "confirmed_likely", "all")
+
 TERMINAL_REASONS = frozenset({
     "confirmed_no_supp",
-    "already_complete_in_ls",
+    "prior_completed",
     "doi_not_found_404",
     "manual_no_doi",
 })
 
 NEXT_BUCKET_MAP: dict[tuple[str, str], str] = {
-    ("SA1_EPMC_ZIP", "epmc_zip_failed"): "SB2_CAMPUS_DIRECT",
-    ("SA2_OPEN_DIRECT", "blocked_cf"): "SB3_EGO_BROWSER",
-    ("SA2_OPEN_DIRECT", "paywall"): "SB2_CAMPUS_DIRECT",
-    ("SA2_OPEN_DIRECT", "fetch_failed"): "SB2_CAMPUS_DIRECT",
-    ("SB1_ELSEVIER_API", "not_entitled"): "SA2_ELSEVIER_CDN",
-    ("SB1_ELSEVIER_API", "api_failed"): "SA2_ELSEVIER_CDN",
-    ("SA2_ELSEVIER_CDN", "cdn_miss"): "SB3_EGO_BROWSER",
-    ("SB2_CAMPUS_DIRECT", "blocked_cf"): "SB3_EGO_BROWSER",
-    ("SB2_CAMPUS_DIRECT", "campus_not_recognized"): "SB3_EGO_BROWSER",
-    ("SB2_CAMPUS_DIRECT", "paywall"): "SB3_EGO_BROWSER",
-    ("SB2_CAMPUS_DIRECT", "fetch_failed"): "SB3_EGO_BROWSER",
+    ("A1", "epmc_zip_failed"): "B2",
+    ("A2", "blocked_cf"): "B3",
+    ("A2", "paywall"): "B2",
+    ("A2", "fetch_failed"): "B2",
+    ("B1", "not_entitled"): "B3",
+    ("B1", "api_failed"): "B3",
+    ("B1", "cdn_miss"): "B3",
+    ("B2", "blocked_cf"): "B3",
+    ("B2", "campus_not_recognized"): "B3",
+    ("B2", "paywall"): "B3",
+    ("B2", "fetch_failed"): "B3",
 }
-
 
 _OPEN_REPO_URL_TOKENS = (
     "figshare.com", "zenodo.org", "datadryad.org", "osf.io",
     "data.mendeley.com", "links.lww.com", "static-content.springer.com", "ars.els-cdn.com",
 )
+_NON_RESEARCH_TYPE_RE = re.compile(
+    r"(?i)\b(?:editorial|letter|comment|commentary|erratum|corrigendum|correction|"
+    r"news|retraction|retracted|meeting\s+abstract|conference\s+abstract|"
+    r"published\s+erratum|book\s+review|biography|obituary|journal-issue)\b"
+)
+_NON_RESEARCH_TITLE_RE = re.compile(
+    r"(?i)^(?:erratum|corrigendum|correction\s+to|retraction(?:\s+note)?|editorial|comment\s+on|reply\s+to|letter\s+to\s+the\s+editor)\s*[:.]"
+)
+
+
+def is_non_research_type(pub_type: str = "", title: str = "") -> bool:
+    return bool(_NON_RESEARCH_TYPE_RE.search(pub_type or "") or _NON_RESEARCH_TITLE_RE.search((title or "").strip()))
 
 
 def _has_open_repo_url(entry: dict[str, Any]) -> bool:
-    return any(any(tok in str(u).lower() for tok in _OPEN_REPO_URL_TOKENS) for u in (entry.get("body_urls") or []))
+    all_urls = [*(entry.get("body_urls") or []), *(entry.get("relation_urls") or [])]
+    return any(any(tok in str(u).lower() for tok in _OPEN_REPO_URL_TOKENS) for u in all_urls)
 
 
-def assign_initial_bucket(entry: dict[str, Any], *, recheck: bool = False) -> tuple[str, str]:
-    """Return (initial_bucket, priority) for a triaged supplement entry."""
-    if not recheck and entry.get("ls_supp_status") == "ready" and entry.get("ls_files_count", 0) > 0:
-        return "ALREADY_DONE", "done"
+def classify_supp_likelihood(entry: dict[str, Any]) -> tuple[str, str]:
+    """Classify Stage 0 supplement likelihood: CONFIRMED | LIKELY | UNLIKELY | UNKNOWN.
 
+    Guardrail: never mark UNLIKELY solely from non-PMC Europe PMC hasSuppl=N when no body text was scanned.
+    """
     epmc = entry.get("epmc") or {}
     body = entry.get("body") or {}
     body_urls = entry.get("body_urls") or []
+    rel_urls = entry.get("relation_urls") or []
+
+    reasons: list[str] = []
+    if epmc.get("state") == "found":
+        reasons.append("epmc_found")
+    if body_urls:
+        reasons.append("body_url")
+    if rel_urls:
+        reasons.append("crossref_relation")
+    if reasons:
+        return "CONFIRMED", "+".join(reasons)
+
+    if body.get("state") == "found":
+        src = body.get("source") or "pdf"
+        return "LIKELY", f"body_clue_{src}"
+
+    if body.get("state") == "miss":
+        src = body.get("source") or "pdf"
+        return "UNLIKELY", f"body_miss_{src}"
+
+    if is_non_research_type(str(entry.get("pub_type") or ""), str(entry.get("title") or "")):
+        return "UNLIKELY", "non_research_type"
+
+    return "UNKNOWN", "no_body_text_and_no_metadata_hit"
+
+
+def _matches_filter(likelihood: str, triage_filter: str) -> bool:
+    lh = (likelihood or "UNKNOWN").upper()
+    if triage_filter == "all":
+        return True
+    if triage_filter == "confirmed_likely":
+        return lh in ("CONFIRMED", "LIKELY")
+    return lh != "UNLIKELY"
+
+
+def assign_initial_bucket(entry: dict[str, Any]) -> tuple[str, str]:
+    """Return (initial_bucket, supp_likelihood) using LR-aligned A1-A3 / B1-B3 buckets."""
+    likelihood, _ = classify_supp_likelihood(entry)
+    epmc = entry.get("epmc") or {}
     pub = entry.get("publisher") or "Other"
     doi = entry.get("doi") or ""
 
-    has_clue = (
-        body.get("state") == "found"
-        or epmc.get("state") == "found"
-        or bool(body_urls)
-        or bool(entry.get("ls_references"))
-    )
-    priority = "high" if has_clue else "verify"
-
     if epmc.get("package_url") or entry.get("pmcid"):
-        return "SA1_EPMC_ZIP", priority if not epmc.get("package_url") else "high"
-    if _has_open_repo_url(entry):
-        return "SA2_OPEN_DIRECT", "high"
+        return "A1", likelihood
+    if _has_open_repo_url(entry) or (entry.get("relation_urls") or []):
+        return "A2", likelihood
     if not doi and not entry.get("publisher_url"):
-        return "MANUAL_NO_DOI", priority
+        return "A3", likelihood
     if pub in OPEN_SUPP_PUBLISHERS:
-        return "SA2_OPEN_DIRECT", priority
+        return "A2", likelihood
     if pub == "Elsevier":
-        return "SB1_ELSEVIER_API", priority
-    return "SB2_CAMPUS_DIRECT", priority
+        return "B1", likelihood
+    return "B2", likelihood
 
 
 def interleave_by_publisher(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -100,77 +147,119 @@ def save_master(state_dir: Path, master: dict[str, Any]) -> None:
     write_json(state_dir / "supp_master.json", master)
 
 
-def next_queue(state_dir: Path, bucket: str, *, priority: str = "all") -> list[dict[str, Any]]:
-    """Return active entries for `bucket`, skipping rescued and terminal items."""
+def next_queue(
+    state_dir: Path,
+    bucket: str,
+    *,
+    triage_filter: str = "default",
+    canonical_only: bool = True,
+) -> list[dict[str, Any]]:
+    """Return active entries for `bucket`, skipping rescued, terminal, duplicates, and filtered rows."""
     master = load_master(state_dir)
-    rescued = {r["source_id"] for r in read_jsonl(state_dir / "supp_rescued.jsonl") if r.get("source_id")}
+    rescued = {r["uid"] for r in read_jsonl(state_dir / "supp_rescued.jsonl") if r.get("uid")}
     out = []
     for e in master.get("entries", []):
+        uid = e["uid"]
+        canon = e.get("canonical_uid") or uid
+        if canonical_only and uid != canon:
+            continue
         if e.get("current_bucket") != bucket:
             continue
-        if e.get("terminal_reason") or e["source_id"] in rescued:
+        if e.get("terminal") or e.get("terminal_reason") or uid in rescued or canon in rescued:
             continue
-        if priority != "all" and e.get("priority") != priority:
+        if not _matches_filter(e.get("supp_likelihood", "UNKNOWN"), triage_filter):
             continue
         out.append(e)
     return interleave_by_publisher(out)
 
 
 def _next_bucket_for_failure(entry: dict[str, Any], from_bucket: str, reason: str) -> str:
-    if from_bucket == "SA1_EPMC_ZIP" and reason in ("epmc_no_supp", "epmc_unavailable", "epmc_zip_failed", "epmc_partial"):
+    if from_bucket == "A1" and reason in ("epmc_no_supp", "epmc_unavailable", "epmc_zip_failed", "epmc_partial"):
         pub = entry.get("publisher") or "Other"
-        if pub in OPEN_SUPP_PUBLISHERS or entry.get("body_urls"):
-            return "SA2_OPEN_DIRECT"
-        return "SB1_ELSEVIER_API" if pub == "Elsevier" else "SB2_CAMPUS_DIRECT"
+        if pub in OPEN_SUPP_PUBLISHERS or entry.get("body_urls") or entry.get("relation_urls"):
+            return "A2"
+        return "B1" if pub == "Elsevier" else "B2"
     return NEXT_BUCKET_MAP.get((from_bucket, reason), "")
 
 
 def route_failures(state_dir: Path, from_bucket: str) -> dict[str, Any]:
-    """One-way DAG routing matched strictly on (source_id, from_bucket); preserves deferred."""
+    """One-way DAG routing matched strictly on (uid, from_bucket); mirrors duplicates and preserves deferred."""
     master = load_master(state_dir)
+    rescued = {r["uid"] for r in read_jsonl(state_dir / "supp_rescued.jsonl") if r.get("uid")}
     attempts = read_jsonl(state_dir / "supp_attempts.jsonl")
     last_ev: dict[str, dict[str, Any]] = {}
     for ev in attempts:
-        if ev.get("bucket") == from_bucket and ev.get("source_id"):
-            last_ev[ev["source_id"]] = ev
+        if ev.get("bucket") == from_bucket and ev.get("uid"):
+            last_ev[ev["uid"]] = ev
 
     moved: Counter[str] = Counter()
     terminated: Counter[str] = Counter()
-    for e in master.get("entries", []):
-        sid = e["source_id"]
-        if e.get("current_bucket") != from_bucket or e.get("terminal_reason"):
+    canon_updates: dict[str, tuple[str, bool, str]] = {}
+    entries = master.get("entries", [])
+    for e in entries:
+        uid = e["uid"]
+        if uid != (e.get("canonical_uid") or uid):
             continue
-        ev = last_ev.get(sid)
+        if e.get("current_bucket") != from_bucket or e.get("terminal") or e.get("terminal_reason") or uid in rescued:
+            continue
+        ev = last_ev.get(uid)
         if not ev:
             continue
         status = ev.get("status", "")
         reason = ev.get("reason", "")
         if status == "confirmed_no_supp" or reason in TERMINAL_REASONS:
-            e["terminal_reason"] = reason or "confirmed_no_supp"
-            e["current_bucket"] = "DONE_CONFIRMED_NONE"
-            terminated[e["terminal_reason"]] += 1
+            tr = reason or "confirmed_no_supp"
+            e["terminal"] = True
+            e["terminal_reason"] = tr
+            canon_updates[uid] = (e["current_bucket"], True, tr)
+            terminated[tr] += 1
         elif status == "failed":
             nxt = _next_bucket_for_failure(e, from_bucket, reason)
             if nxt:
                 e["current_bucket"] = nxt
+                canon_updates[uid] = (nxt, False, "")
                 moved[nxt] += 1
+    for e in entries:
+        canon = e.get("canonical_uid") or e["uid"]
+        if e["uid"] != canon and canon in canon_updates:
+            e["current_bucket"], e["terminal"], e["terminal_reason"] = canon_updates[canon]
     save_master(state_dir, master)
     return {"from_bucket": from_bucket, "moved": dict(moved), "terminated": dict(terminated)}
 
 
 def summarize(state_dir: Path) -> dict[str, Any]:
     master = load_master(state_dir)
-    entries = master.get("entries", [])
-    rescued = {r["source_id"] for r in read_jsonl(state_dir / "supp_rescued.jsonl") if r.get("source_id")}
-    buckets = Counter(e.get("current_bucket", "?") for e in entries)
-    priorities = Counter(e.get("priority", "?") for e in entries)
-    pubs = Counter(e.get("publisher", "?") for e in entries)
-    terminals = Counter(e["terminal_reason"] for e in entries if e.get("terminal_reason"))
+    all_entries = master.get("entries", [])
+    canonical = [e for e in all_entries if e["uid"] == (e.get("canonical_uid") or e["uid"])]
+    rescued = {r["uid"] for r in read_jsonl(state_dir / "supp_rescued.jsonl") if r.get("uid")}
+    buckets: Counter[str] = Counter()
+    active_default: Counter[str] = Counter()
+    likelihoods: Counter[str] = Counter()
+    pubs: Counter[str] = Counter()
+    terminals: Counter[str] = Counter()
+    for e in canonical:
+        uid = e["uid"]
+        lh = e.get("supp_likelihood", "UNKNOWN")
+        likelihoods[lh] += 1
+        pubs[e.get("publisher", "Other")] += 1
+        if uid in rescued:
+            buckets["RESCUED"] += 1
+        elif e.get("terminal") or e.get("terminal_reason"):
+            tr = e.get("terminal_reason") or "terminal"
+            terminals[tr] += 1
+            buckets[f"TERM:{tr}"] += 1
+        else:
+            b = e.get("current_bucket", "?")
+            buckets[b] += 1
+            if _matches_filter(lh, "default"):
+                active_default[b] += 1
     return {
-        "total": len(entries),
+        "total_rows": len(all_entries),
+        "canonical_unique": len(canonical),
         "rescued_papers": len(rescued),
         "buckets": dict(buckets),
-        "priorities": dict(priorities),
+        "active_default_buckets": dict(active_default),
+        "likelihoods": dict(likelihoods),
         "terminals": dict(terminals),
         "top_publishers": dict(pubs.most_common(12)),
     }

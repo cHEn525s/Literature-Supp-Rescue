@@ -1,10 +1,10 @@
-"""SB1 Elsevier Retrieval API & SA2_ELSEVIER_CDN gentle serial runner.
+"""B1 Elsevier Retrieval API serial runner with built-in public CDN fallback.
 
-Strict handoff-v1 compliance:
+Safety & pacing guarantees:
 - Never leaks API keys/insttokens into evidence or routes.
-- Emits ordered 2-artifact evidence (`cdnResponse` JSON + `{doi, pii}` mapping JSON) for `publisher_cdn`.
-- Never emits `miss` on `publisher_cdn` (404 -> `unknown`) or non-inventory article XML endpoints.
-- Serial pacing (4-8s), first-3-fail preflight circuit breaker, and daily/publisher/run quota gates.
+- Records ordered 2-artifact evidence (`cdnResponse` JSON + `{doi, pii}` mapping JSON) for `publisher_cdn`.
+- Never emits `confirmed_no_supp` on `publisher_cdn` (404 -> `unknown`) or non-inventory article XML endpoints.
+- Serial pacing (4-8s), breather pauses (30/150s), and first-3-fail preflight circuit breaker (no hard quota caps).
 """
 from __future__ import annotations
 
@@ -224,7 +224,7 @@ def fetch_elsevier_api_supplements(
         pr = make_probe(
             probe_id="els_api_1", channel="publisher", method="publisher_api", outcome="unknown",
             facts={}, request_url=req_url, final_url=resp.url, http_status=resp.status_code,
-            detail=f"Elsevier API 无全文权限 (HTTP {resp.status_code})，转 SA2_ELSEVIER_CDN 探测",
+            detail=f"Elsevier API 无全文权限 (HTTP {resp.status_code})，转 B1 内置公开 CDN 探测",
         )
         return {"status": "failed", "reason": "not_entitled", "pii": pii, "probes": [pr], "references": [], "files": []}
 
@@ -257,9 +257,9 @@ def fetch_elsevier_api_supplements(
     })
     if not parsed["mmc_objects"]:
         detail = (
-            "Elsevier FULL XML (200) 未发现 mmc 节点，转 SA2_ELSEVIER_CDN 复核（按 handoff-v1 不自动签发 miss）"
+            "Elsevier FULL XML (200) 未发现 mmc 节点，转 B1 内置公开 CDN 复核（不自动签发无附件）"
             if parsed["has_fulltext"]
-            else "Elsevier API 仅返回摘要视图 (META_ABS)，转 SA2_ELSEVIER_CDN 探测"
+            else "Elsevier API 仅返回摘要视图 (META_ABS)，转 B1 内置公开 CDN 探测"
         )
         pr = make_probe(
             probe_id="els_api_1", channel="publisher", method="publisher_api", outcome="unknown",
@@ -335,7 +335,7 @@ def fetch_elsevier_api_supplements(
             "xml_http_200": True, "probes": [make_probe(
                 probe_id="els_api_1", channel="publisher", method="publisher_api", outcome="unknown",
                 facts={}, request_url=req_url, final_url=resp.url, http_status=200, evidence=[meta_ev],
-                detail="Elsevier XML 检测到 mmc 但对象下载未成功，转 SA2_ELSEVIER_CDN",
+                detail="Elsevier XML 检测到 mmc 但对象下载未成功，转 B1 内置公开 CDN",
             )], "references": references, "files": []}
 
 
@@ -420,7 +420,7 @@ def probe_elsevier_cdn(
     pr = make_probe(
         probe_id="els_cdn_1", channel="publisher", method="publisher_cdn", outcome="unknown",
         facts={}, request_url=f"https://ars.els-cdn.com/content/image/1-s2.0-{pii}-mmc1.pdf",
-        http_status=404, detail="Elsevier CDN mmc1 探测返回 404（按 handoff-v1 记 unknown，不判 miss）",
+        http_status=404, detail="Elsevier CDN mmc1 探测返回 404（记 unknown，不判无附件）",
     )
     return {"status": "failed", "reason": "cdn_miss", "pii": pii, "probes": [pr], "references": [], "files": []}
 
@@ -430,35 +430,35 @@ def _today_inst_usage(state_dir: Path) -> tuple[int, Counter[str]]:
     total = 0
     by_pub: Counter[str] = Counter()
     for row in read_jsonl(state_dir / "supp_rescued.jsonl"):
-        if str(row.get("at", "")).startswith(today) and str(row.get("bucket", "")).startswith("SB"):
+        if str(row.get("at", "")).startswith(today) and str(row.get("bucket", "")) in ("B1", "B2", "B3"):
             total += 1
             by_pub[str(row.get("publisher") or "Other")] += 1
     return total, by_pub
 
 
-def _record_result(state_dir: Path, entry: dict[str, Any], bucket: str, res: dict[str, Any]) -> None:
-    sid = entry["source_id"]
+def _record_result(state_dir: Path, entry: dict[str, Any], bucket: str, res: dict[str, Any], *, source: str = "") -> None:
+    uid = entry["uid"]
     files, probes, refs = res.get("files") or [], res.get("probes") or [], res.get("references") or []
     append_jsonl(state_dir / "supp_attempts.jsonl", {
-        "at": utc_now(), "source_id": sid, "doi": entry.get("doi", ""),
-        "publisher": entry.get("publisher", ""), "bucket": bucket,
+        "at": utc_now(), "uid": uid, "doi": entry.get("doi", ""),
+        "publisher": entry.get("publisher", ""), "bucket": bucket, "source": source,
         "status": res["status"], "reason": res.get("reason", ""),
         "files_count": len(files), "refs_count": len(refs),
     })
     if probes or refs or files:
         append_jsonl(state_dir / "supp_evidence_log.jsonl", {
-            "at": utc_now(), "source_id": sid, "bucket": bucket,
+            "at": utc_now(), "uid": uid, "bucket": bucket, "source": source,
             "probes": probes, "references": refs, "files": files,
         })
     if res["status"] == "rescued" and files:
         append_jsonl(state_dir / "supp_rescued.jsonl", {
-            "at": utc_now(), "source_id": sid, "doi": entry.get("doi", ""),
-            "publisher": entry.get("publisher", ""), "bucket": bucket, "files": files,
+            "at": utc_now(), "uid": uid, "doi": entry.get("doi", ""),
+            "publisher": entry.get("publisher", ""), "bucket": bucket, "source": source, "files": files,
         })
     if res.get("pii") or res.get("canonical_url"):
         master = load_master(state_dir)
         for e in master.get("entries", []):
-            if e.get("source_id") == sid:
+            if e.get("uid") == uid:
                 if res.get("pii"):
                     e["elsevier_pii"] = res["pii"]
                 if res.get("canonical_url") and not e.get("publisher_url"):
@@ -475,30 +475,41 @@ def run_elsevier_b1(
     insttoken: str = "",
     delay_min: float = 4.0,
     delay_max: float = 8.0,
+    breather_every: int = 30,
+    breather_sec: int = 150,
     preflight_fail_limit: int = 3,
-    daily_cap: int = 250,
-    pub_cap: int = 45,
-    run_cap: int = 60,
-    priority: str = "all",
+    cdn_fallback: bool = True,
+    cdn_delay: float = 0.8,
+    triage_filter: str = "default",
     do_route: bool = True,
+    sleep_fn=time.sleep,
 ) -> dict[str, Any]:
-    """Run SB1_ELSEVIER_API serially with preflight circuit breaker & quota gates."""
+    """Run B1 Elsevier Retrieval API serially with breather, preflight breaker & built-in CDN 2nd hop."""
     state_dir = work_dir / "_state"
     objects_dir, evidence_dir = work_dir / "_staging" / "objects", work_dir / "_staging" / "evidence"
-    queue = next_queue(state_dir, "SB1_ELSEVIER_API", priority=priority)
-    today_total, today_pub = _today_inst_usage(state_dir)
-    budget = min(run_cap, max(0, daily_cap - today_total), max(0, pub_cap - today_pub["Elsevier"]))
-    batch = queue[:budget]
+    queue = next_queue(state_dir, "B1", triage_filter=triage_filter)
 
     counts: Counter[str] = Counter()
+    cdn_counts: Counter[str] = Counter()
+    cdn_cands: list[dict[str, Any]] = []
     early_hard_fails, xml_200_seen, preflight_tripped, files_saved = 0, 0, False, 0
-    for idx, entry in enumerate(batch):
-        if idx > 0 and delay_max > 0:
-            time.sleep(random.uniform(delay_min, max(delay_min, delay_max)))
+    processed = 0
+    for idx, entry in enumerate(queue):
+        if idx > 0:
+            if breather_every > 0 and breather_sec > 0 and processed % breather_every == 0:
+                sleep_fn(breather_sec)
+            elif delay_max > 0:
+                sleep_fn(random.uniform(delay_min, max(delay_min, delay_max)))
         res = fetch_elsevier_api_supplements(session, entry, api_key, insttoken, objects_dir, evidence_dir)
-        _record_result(state_dir, entry, "SB1_ELSEVIER_API", res)
+        _record_result(state_dir, entry, "B1", res, source="elsevier_api")
+        processed += 1
         counts[f"{res['status']}:{res.get('reason', '')}"] += 1
         files_saved += len(res.get("files") or [])
+        if res["status"] == "failed" and res.get("reason") in ("not_entitled", "api_failed"):
+            upd = dict(entry)
+            if res.get("pii"):
+                upd["elsevier_pii"] = res["pii"]
+            cdn_cands.append(upd)
         if res["status"] == "rescued" or res.get("xml_http_200"):
             xml_200_seen += 1
             early_hard_fails = 0
@@ -508,32 +519,40 @@ def run_elsevier_b1(
                 preflight_tripped = True
                 break
 
-    routed = route_failures(state_dir, "SB1_ELSEVIER_API") if (do_route and not preflight_tripped) else {}
+    if cdn_fallback and not preflight_tripped:
+        for c_idx, entry in enumerate(cdn_cands):
+            if c_idx > 0 and cdn_delay > 0:
+                sleep_fn(cdn_delay)
+            cres = probe_elsevier_cdn(session, entry, objects_dir, evidence_dir, api_key=api_key, insttoken=insttoken)
+            _record_result(state_dir, entry, "B1", cres, source="elsevier_cdn")
+            cdn_counts[f"{cres['status']}:{cres.get('reason', '')}"] += 1
+            files_saved += len(cres.get("files") or [])
+
+    routed = route_failures(state_dir, "B1") if (do_route and not preflight_tripped) else {}
     return {
-        "bucket": "SB1_ELSEVIER_API", "pending": len(queue), "processed": sum(counts.values()),
+        "bucket": "B1", "pending": len(queue), "processed": processed,
         "files_saved": files_saved, "preflight_tripped": preflight_tripped,
-        "quota_stopped": (not preflight_tripped) and len(queue) > len(batch),
-        "counts": dict(counts), "routed": routed,
+        "counts": dict(counts), "cdn_fallback_counts": dict(cdn_counts), "routed": routed,
     }
 
 
 def run_elsevier_cdn(
     work_dir: Path, session: requests.Session, *, api_key: str = "", insttoken: str = "",
-    delay: float = 0.8, priority: str = "all", do_route: bool = True,
+    delay: float = 0.8, triage_filter: str = "default", do_route: bool = True, sleep_fn=time.sleep,
 ) -> dict[str, Any]:
-    """Run SA2_ELSEVIER_CDN public CDN probe with strict handoff-v1 2-artifact evidence."""
+    """Run standalone public Elsevier CDN probe on current B1 queue (used in --mode cdn_only)."""
     state_dir = work_dir / "_state"
     objects_dir, evidence_dir = work_dir / "_staging" / "objects", work_dir / "_staging" / "evidence"
-    queue = next_queue(state_dir, "SA2_ELSEVIER_CDN", priority=priority)
+    queue = next_queue(state_dir, "B1", triage_filter=triage_filter)
     counts: Counter[str] = Counter()
     files_saved = 0
     for idx, entry in enumerate(queue):
         if idx > 0 and delay > 0:
-            time.sleep(delay)
+            sleep_fn(delay)
         res = probe_elsevier_cdn(session, entry, objects_dir, evidence_dir, api_key=api_key, insttoken=insttoken)
-        _record_result(state_dir, entry, "SA2_ELSEVIER_CDN", res)
+        _record_result(state_dir, entry, "B1", res, source="elsevier_cdn")
         counts[f"{res['status']}:{res.get('reason', '')}"] += 1
         files_saved += len(res.get("files") or [])
-    routed = route_failures(state_dir, "SA2_ELSEVIER_CDN") if do_route else {}
-    return {"bucket": "SA2_ELSEVIER_CDN", "processed": len(queue), "files_saved": files_saved,
+    routed = route_failures(state_dir, "B1") if do_route else {}
+    return {"bucket": "B1", "mode": "cdn_only", "processed": len(queue), "files_saved": files_saved,
             "counts": dict(counts), "routed": routed}

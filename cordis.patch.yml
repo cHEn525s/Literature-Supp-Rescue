@@ -1,0 +1,4 @@
+- insert:
+    - id: literature-supp-rescue-skills
+      name: literature-supp-rescue
+      config: {}

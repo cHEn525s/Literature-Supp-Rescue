@@ -1,76 +1,93 @@
-"""Offline unit tests for Phase 2 (body_clues, supp_common, supp_ledger)."""
+"""Offline unit tests for Stage 0 generic input loading, clue/XML scanning, 4-tier likelihood & A1-B3 bucketing."""
 from __future__ import annotations
 
-import json
+import csv
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
+sys.path.insert(0, str(SCRIPTS_DIR))
 
-from body_clues import scan_body_pdf
-from supp_common import append_jsonl, classify_publisher, norm_doi
-from supp_ledger import assign_initial_bucket, interleave_by_publisher, next_queue, route_failures, save_master
+import openpyxl
+from body_clues import CLUE_RULES_VERSION, scan_text_pages, scan_xml_text
+from input_reader import load_generic_inputs
+from supp_ledger import assign_initial_bucket, classify_supp_likelihood, next_queue
+from supp_triage import run_triage
 
 
-class TestPhase2Triage(unittest.TestCase):
-    def test_norm_doi_and_publisher(self) -> None:
-        self.assertEqual(norm_doi("https://doi.org/10.1007/s40259-023-00639-wpt-article"), "10.1007/s40259-023-00639-w")
-        self.assertEqual(norm_doi("10.1002/(SICI)1097-0142(1999)85:1<1::AID-CNCR1>3.0.CO;2-Y"),
-                         "10.1002/(sici)1097-0142(1999)85:1<1::aid-cncr1>3.0.co;2-y")
-        self.assertEqual(classify_publisher("10.1200/JCO.2023.1"), "ASCO")
-        self.assertEqual(classify_publisher("10.1056/NEJMoa2000001"), "NEJM")
-        self.assertEqual(classify_publisher("10.1093/annonc/mdx001"), "OUP")
+class TestPhase2GenericTriage(unittest.TestCase):
+    def test_clue_rules_version_and_xml_scan(self) -> None:
+        self.assertEqual(CLUE_RULES_VERSION, "body-clue-v2")
+        xml_hit = b"<article><body><p>" + (b"x " * 120) + b"See Data Supplement and Table S1 online.</p></body></article>"
+        res_hit = scan_xml_text(xml_hit)
+        self.assertEqual(res_hit["body_channel"]["state"], "found")
+        self.assertEqual(res_hit["body_channel"]["source"], "pmc_xml")
+        xml_miss = b"<article><body><p>" + (b"clinical trial outcome text " * 15) + b"</p></body></article>"
+        res_miss = scan_xml_text(xml_miss)
+        self.assertEqual(res_miss["body_channel"]["state"], "miss")
+        pages_hit = scan_text_pages([(1, "Protocol available at https://figshare.com/articles/12345 for review.")])
+        self.assertIn("https://figshare.com/articles/12345", pages_hit["body_urls"])
 
-    def test_oncology_body_clues_via_cache(self) -> None:
+    def test_likelihood_guardrail_non_pmc_has_suppl_n(self) -> None:
+        entry = {"doi": "10.1056/nejmoa999999", "publisher": "NEJM", "body": {"state": "unknown"},
+                 "epmc": {"state": "miss", "has_suppl_flag": "N"}, "body_urls": [], "relation_urls": []}
+        lh, _ = classify_supp_likelihood(entry)
+        self.assertEqual(lh, "UNKNOWN")
+        ed = {**entry, "pub_type": "Editorial"}
+        self.assertEqual(classify_supp_likelihood(ed)[0], "UNLIKELY")
+        miss_body = {**entry, "body": {"state": "miss", "source": "pdf"}}
+        self.assertEqual(classify_supp_likelihood(miss_body)[0], "UNLIKELY")
+        rel_hit = {**entry, "relation_urls": ["https://doi.org/10.6084/m9.figshare.1"]}
+        self.assertEqual(classify_supp_likelihood(rel_hit)[0], "CONFIRMED")
+        self.assertEqual(assign_initial_bucket(rel_hit)[0], "A2")
+
+    def test_generic_inputs_and_lr_body_xlsx_not_skipped(self) -> None:
         with tempfile.TemporaryDirectory() as td:
-            cache = Path(td)
-            samples = [
-                ("s1", "Full analysis is available in the Data Supplement (online only).", "enhanced"),
-                ("s2", "Baseline metrics appear in eTable 2 and Supplement 1.", "enhanced"),
-                ("s3", "See appendix pp 3-8 and https://links.lww.com/SLA/E123 for full tables.", "enhanced"),
-                ("s4", "Supplementary Table 1 lists adverse events.", "strict"),
-                ("s5", "Patients received standard chemotherapy with median follow-up of 24 months." * 3, "none"),
-                ("s6", "Appendix\nThe following investigators participated in this study: Dr A. Smith." * 2, "none"),
-                ("s7", "See Online for appendix and detailed baseline characteristics." * 2, "enhanced"),
-            ]
-            for sha, text, expected_tier in samples:
-                (cache / f"{sha}.json").write_text(
-                    json.dumps({"pages": [{"pdf_page": 1, "text": text}], "blocked": False}),
-                    encoding="utf-8",
-                )
-                res = scan_body_pdf(Path(td) / "missing.pdf", sha, cache)
-                self.assertEqual(res["match_tier"], expected_tier, sha)
-                if sha == "s3":
-                    self.assertIn("https://links.lww.com/SLA/E123", res["body_urls"])
+            root = Path(td)
+            bib = root / "g1.bib"
+            bib.write_text("@article{k1,\n  title={Trial One},\n  doi={10.1016/j.clon.2025.01.001},\n  year={2025}\n}\n", encoding="utf-8")
+            lr_xlsx = root / "下载情况.xlsx"
+            wb = openpyxl.Workbook()
+            ws = wb.active
+            ws.append(["序号", "题名", "DOI", "状态"])
+            ws.append([1, "Trial One", "10.1016/j.clon.2025.01.001", "已取得"])
+            ws.append([2, "Editorial Note", "10.1200/jco.2025.01.002", "已取得"])
+            wb.save(lr_xlsx)
+            csv_p = root / "g2.csv"
+            with csv_p.open("w", encoding="utf-8", newline="") as fh:
+                w = csv.writer(fh)
+                w.writerow(["title", "doi", "type"])
+                w.writerow(["Trial One Dup", "10.1016/j.clon.2025.01.001", "article"])
+                w.writerow(["No DOI Paper", "", "article"])
+            manifest, recs = load_generic_inputs([str(bib), str(lr_xlsx), str(csv_p)])
+            self.assertEqual(len(manifest), 3)
+            self.assertTrue(all(not r["prior_completed"] for r in recs))
+            by_doi = [r for r in recs if r["doi"] == "10.1016/j.clon.2025.01.001"]
+            self.assertEqual(len({r["canonical_uid"] for r in by_doi}), 1)
 
-    def test_bucketing_and_dag_routing(self) -> None:
-        b1, p1 = assign_initial_bucket({"doi": "10.1016/j.ejca.2023.1", "publisher": "Elsevier", "body": {"state": "found"}})
-        self.assertEqual((b1, p1), ("SB1_ELSEVIER_API", "high"))
-        b2, p2 = assign_initial_bucket({"doi": "10.1200/jco.1", "publisher": "ASCO", "epmc": {"package_url": "https://ebi/zip"}})
-        self.assertEqual((b2, p2), ("SA1_EPMC_ZIP", "high"))
-        b3, p3 = assign_initial_bucket({"doi": "10.1097/sla.1", "publisher": "LWW", "body_urls": ["https://links.lww.com/X/1"]})
-        self.assertEqual((b3, p3), ("SA2_OPEN_DIRECT", "high"))
-
+    def test_triage_offline_and_filters(self) -> None:
         with tempfile.TemporaryDirectory() as td:
-            st = Path(td)
-            save_master(st, {"entries": [
-                {"source_id": "a", "publisher": "ASCO", "current_bucket": "SB2_CAMPUS_DIRECT", "priority": "high", "terminal_reason": ""},
-                {"source_id": "b", "publisher": "OUP", "current_bucket": "SB2_CAMPUS_DIRECT", "priority": "verify", "terminal_reason": ""},
-                {"source_id": "c", "publisher": "ASCO", "current_bucket": "SB2_CAMPUS_DIRECT", "priority": "high", "terminal_reason": ""},
-            ]})
-            q = next_queue(st, "SB2_CAMPUS_DIRECT")
-            self.assertEqual([x["publisher"] for x in q], ["ASCO", "OUP", "ASCO"])
-            append_jsonl(st / "supp_attempts.jsonl", {"source_id": "a", "bucket": "SB2_CAMPUS_DIRECT", "status": "failed", "reason": "blocked_cf"})
-            append_jsonl(st / "supp_attempts.jsonl", {"source_id": "b", "bucket": "SB2_CAMPUS_DIRECT", "status": "confirmed_no_supp", "reason": "confirmed_no_supp"})
-            append_jsonl(st / "supp_attempts.jsonl", {"source_id": "c", "bucket": "SB2_CAMPUS_DIRECT", "status": "deferred", "reason": "quota_cap"})
-            res = route_failures(st, "SB2_CAMPUS_DIRECT")
-            self.assertEqual(res["moved"], {"SB3_EGO_BROWSER": 1})
-            self.assertEqual(res["terminated"], {"confirmed_no_supp": 1})
-            self.assertEqual([x["source_id"] for x in next_queue(st, "SB2_CAMPUS_DIRECT")], ["c"])
+            root = Path(td)
+            csv_p = root / "batch.csv"
+            with csv_p.open("w", encoding="utf-8", newline="") as fh:
+                w = csv.writer(fh)
+                w.writerow(["title", "doi", "pmcid", "type"])
+                w.writerow(["PMC Study", "10.1001/jama.2025.1", "PMC123456", "article"])
+                w.writerow(["Elsevier Study", "10.1016/j.lancet.2025.1", "", "article"])
+                w.writerow(["Letter to the editor: reply", "10.1200/jco.2025.9", "", "letter"])
+                w.writerow(["Missing ID Paper", "", "", "article"])
+            work = root / "work"
+            with patch("supp_triage.recover_doi_by_title", return_value=("", "")):
+                summ = run_triage([str(csv_p)], str(work), offline=True)
+            self.assertEqual(summ["canonical_unique"], 4)
+            sd = work / "_state"
+            self.assertEqual(len(next_queue(sd, "A1")), 1)
+            self.assertEqual(len(next_queue(sd, "B1")), 1)
+            self.assertEqual(len(next_queue(sd, "B2", triage_filter="default")), 0)
+            self.assertEqual(len(next_queue(sd, "B2", triage_filter="all")), 1)
 
 
 if __name__ == "__main__":
